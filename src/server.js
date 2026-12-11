@@ -76,6 +76,8 @@ function parseUrl(url) {
 const safeName = (s) => (s || 'SnapYT').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').trim().slice(0, 120) || 'SnapYT';
 
 app.get('/api/health', (_q, r) => r.json({ success: true, message: 'SnapYT API aktif' }));
+// Diagnosa koneksi ke provider (tanpa API key).
+app.get('/api/provider-status', async (_q, r) => r.json({ success: true, data: await y2.diagnose() }));
 
 app.post('/api/info', async (req, res) => {
   const url = req.body && req.body.url;
