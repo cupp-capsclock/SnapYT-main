@@ -1,0 +1,21 @@
+{
+  "name": "snapyt",
+  "version": "1.0.0",
+  "description": "SnapYT \u2014 konversi video & Shorts YouTube ke MP4/MP3",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

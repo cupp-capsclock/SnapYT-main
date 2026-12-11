@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SnapYT — Download Video & Shorts YouTube ke MP4 dan MP3</title>
+<meta name="description" content="SnapYT mengonversi video dan Shorts YouTube menjadi MP4 atau MP3 langsung dari browser, gratis dan tanpa aplikasi." />
+<meta property="og:title" content="SnapYT — YouTube ke MP4 & MP3" />
+<meta property="og:description" content="Tempel link YouTube, pilih MP4 atau MP3, lalu unduh." />
+<meta property="og:image" content="/icons/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#0a0000" />
+<script>try{const t=localStorage.getItem('snapyt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<header class="nav glass-bar">
+  <nav class="wrap nav-in">
+    <a href="#home" class="brand"><img src="/icons/icon-192.png" alt="" width="36" height="36" /><span>Snap<b>YT</b></span></a>
+    <div class="nav-links"><a href="#home">Home</a><a href="#features">Fitur</a><a href="#faq">FAQ</a></div>
+    <div class="nav-act">
+      <button id="themeBtn" class="icon-btn" aria-label="Ganti tema"><i class="fa-solid fa-sun i-dark"></i><i class="fa-solid fa-moon i-light"></i></button>
+      <button id="menuBtn" class="icon-btn only-mobile" aria-label="Buka menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="mobile-menu" hidden><a href="#home">Home</a><a href="#features">Fitur</a><a href="#faq">FAQ</a></div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-grid">
+    <div class="enter">
+      <span class="pill"><i class="fa-brands fa-youtube"></i> Video &amp; Shorts</span>
+      <h1>Download video YouTube ke MP4 dan MP3 secara gratis</h1>
+      <p class="lead">Tempel link video atau Shorts, pilih format, dan SnapYT memprosesnya di server sampai file benar-benar siap diunduh.</p>
+
+      <div class="glass card-form">
+        <label for="ytUrl" class="sr-only">Link YouTube</label>
+        <div class="row">
+          <div class="field">
+            <i class="fa-solid fa-link lead-ic"></i>
+            <input id="ytUrl" type="url" inputmode="url" autocomplete="off" placeholder="Tempel link YouTube… (youtube.com/watch?v=… atau /shorts/…)" />
+            <button id="pasteBtn" class="paste" title="Tempel dari clipboard" aria-label="Tempel dari clipboard"><i class="fa-regular fa-clipboard"></i></button>
+          </div>
+          <button id="processBtn" class="btn btn-ink"><i class="fa-solid fa-magnifying-glass"></i> Proses Link</button>
+        </div>
+        <p id="hint" class="hint"></p>
+
+        <div class="dl-grid">
+          <button id="mp4Btn" class="btn btn-red" data-format="mp4" disabled><i class="fa-solid fa-video"></i> Download MP4<small id="q-mp4"></small></button>
+          <button id="mp3Btn" class="btn btn-line" data-format="mp3" disabled><i class="fa-solid fa-music"></i> Download MP3<small id="q-mp3"></small></button>
+        </div>
+
+        <div id="job" class="job" hidden>
+          <div class="job-top"><span id="jobStage">Memeriksa video…</span><span id="jobPct">0%</span></div>
+          <div class="bar"><div id="jobBar"></div></div>
+          <a id="saveBtn" class="btn btn-red save" hidden download><i class="fa-solid fa-download"></i> Simpan file</a>
+        </div>
+      </div>
+
+      <div class="trust">
+        <span><i class="fa-solid fa-shield-halved"></i> Diproses di server</span>
+        <span><i class="fa-solid fa-bolt"></i> Progres langsung</span>
+        <span><i class="fa-solid fa-mobile-screen"></i> Mendukung Shorts</span>
+      </div>
+    </div>
+
+    <div class="enter delay preview-col">
+      <div class="frame" id="frame">
+        <div class="screen">
+          <div id="pvIdle" class="pv-idle"><i class="fa-brands fa-youtube"></i><p>Preview video muncul di sini setelah link diproses</p></div>
+          <div id="pvLoad" class="pv-load" hidden><div class="spinner"></div><p id="pvLoadTxt">Mengambil data video…</p><div class="bar sm"><div id="pvBar"></div></div></div>
+          <div id="pvRes" class="pv-res" hidden>
+            <img id="pvThumb" alt="Thumbnail video" />
+            <span id="pvBadge" class="badge"><i class="fa-solid fa-check"></i> Siap dikonversi</span>
+            <div class="pv-cap"><p id="pvTitle"></p><small id="pvAuthor"></small></div>
+          </div>
+          <div class="scan"><div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history" class="wrap sec-hist reveal">
+  <div class="hist-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Download</h3><button id="clearHist" class="link-btn"><i class="fa-solid fa-trash-can"></i> Hapus semua</button></div>
+  <div id="histList" class="hist-grid"></div>
+</section>
+
+<section id="features" class="wrap sec">
+  <div class="sec-head reveal"><span class="kicker">Kenapa SnapYT</span><h2>Dibuat untuk kecepatan &amp; kesederhanaan</h2></div>
+  <div class="feat-grid">
+    <div class="glass feat reveal"><div class="feat-ic"><i class="fa-solid fa-gauge-high"></i></div><h3>Progres nyata</h3><p>Status konversi diambil langsung dari server, bukan animasi pura-pura.</p></div>
+    <div class="glass feat reveal"><div class="feat-ic"><i class="fa-solid fa-mobile-screen-button"></i></div><h3>Video &amp; Shorts</h3><p>Mendukung link watch, Shorts, live, embed, dan youtu.be.</p></div>
+    <div class="glass feat reveal"><div class="feat-ic"><i class="fa-solid fa-music"></i></div><h3>MP4 &amp; MP3</h3><p>Simpan sebagai video atau ambil audionya saja.</p></div>
+    <div class="glass feat reveal"><div class="feat-ic"><i class="fa-solid fa-gift"></i></div><h3>Gratis</h3><p>Tanpa akun dan tanpa aplikasi tambahan.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap narrow sec">
+  <div class="sec-head reveal"><span class="kicker">FAQ</span><h2>Pertanyaan yang sering diajukan</h2></div>
+  <div class="faq-list">
+    <div class="faq reveal"><button class="faq-q" aria-expanded="false"><span>Bagaimana cara download video YouTube?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Salin link video atau Shorts, tempel di kolom input, klik “Proses Link”, lalu pilih Download MP4 atau MP3. Tombol “Simpan file” muncul setelah file siap.</p></div></div>
+    <div class="faq reveal"><button class="faq-q" aria-expanded="false"><span>Kualitas apa yang tersedia?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>SnapYT menampilkan kualitas dan batas durasi yang disediakan provider konversi. Angkanya tampil di tombol download setelah link diproses.</p></div></div>
+    <div class="faq reveal"><button class="faq-q" aria-expanded="false"><span>Kenapa konversi gagal?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Video privat, dibatasi usia/wilayah, atau melebihi batas durasi tidak bisa dikonversi. Coba video lain atau ulangi beberapa saat lagi.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a href="#home" class="brand sm"><img src="/icons/icon-192.png" alt="" width="28" height="28" /><span>Snap<b>YT</b></span></a><div class="foot-links"><a href="#home">Home</a><a href="#features">Fitur</a><a href="#faq">FAQ</a></div></div>
+    <p class="disc"><strong>Disclaimer:</strong> SnapYT adalah alat pihak ketiga yang tidak berafiliasi dengan YouTube atau Google LLC. Unduh hanya konten milikmu atau yang sudah mendapat izin pemiliknya, dan hormati hak cipta serta Ketentuan Layanan YouTube.</p>
+    <p class="copy">© <span id="year"></span> SnapYT</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
